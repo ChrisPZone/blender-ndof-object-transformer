@@ -24,6 +24,7 @@ paths_exclude_pattern = [
   "/.github/",
   "/.claude/",
   "/tests/",
+  "/media/",
   "/*.zip",
   "/README.md",
   "/CLAUDE.md",

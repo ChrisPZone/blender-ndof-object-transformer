@@ -44,4 +44,5 @@ Non-obvious details when changing motion handling:
 ## Conventions
 
 - On release: bump `version` in `blender_manifest.toml` and add a dated entry to the Change Log in `README.md`. The README also holds a "Tested Settings" table of per-device preference values.
-- Non-runtime files (`README.md`, `CLAUDE.md`, `tests/`, `.github/`, `.claude/`, ZIPs, ...) are excluded from the build via `[build].paths_exclude_pattern`; add new non-runtime files there too.
+- extensions.blender.org listing images live in `media/` (`icon.png` 256×256 PNG, `featured.png` 1920×1080 16:9). They are rendered procedurally by `media/render_media.py`: `blender -b --factory-startup --python media/render_media.py -- [icon|featured|all]`.
+- Non-runtime files (`README.md`, `CLAUDE.md`, `tests/`, `media/`, `.github/`, `.claude/`, ZIPs, ...) are excluded from the build via `[build].paths_exclude_pattern`; add new non-runtime files there too.
