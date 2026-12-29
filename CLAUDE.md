@@ -31,7 +31,7 @@ Modal/NDOF behavior itself can only be verified manually in Blender with an NDOF
 - Single-instance guard: `modal()` returns `{'CANCELLED'}` unless `_session.op is self` (identity only — don't touch attributes of possibly-freed operators). Stale handlers from a quick off/on remove themselves this way.
 - State resets: `@persistent` `load_pre` handler and `cancel()` (Blender calls it when the handler is freed externally) call `stop_session(push_undo=False)`; any exception during a transform stops the session too.
 - Undo: no `'UNDO'` bl_option (a modal that never FINISHES pushes nothing). Motion marks the session dirty; the 0.1 s window timer pushes `ed.undo_push` once `UNDO_DELAY` passes without motion → one undo step per gesture. GLOBAL moves are auto-keyed at that point if auto-keying is on (`bpy.ops.transform` in VIEW mode auto-keys itself).
-- Only OBJECT (active object) and POSE (active pose bone) modes transform; other modes `PASS_THROUGH` so NDOF navigates the view while the mode stays on.
+- Only OBJECT (active object) and POSE (active pose bone) modes transform; other modes `PASS_THROUGH` so NDOF navigates the view while the mode stays on. The same happens in `VIEW` mode when nothing is selected (`has_selection`), since its operators only affect selected items.
 - Indicator: a `SpaceView3D` POST_PIXEL draw handler shows "NDOF Transform" while a session exists.
 - Keymap: `register()` adds `Ctrl+Shift+F` to the addon keyconfig's "3D View" keymap (skipped when no addon keyconfig exists, e.g. background mode); users can rebind it under Keymap > "NDOF Object Transform".
 

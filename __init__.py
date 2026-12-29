@@ -32,6 +32,13 @@ def is_editable(target):
     return id_data.library is None
 
 
+def has_selection(context):
+    """True if VIEW mode has something to transform (its operators only affect selected items)."""
+    if context.mode == 'POSE':
+        return bool(context.selected_pose_bones)
+    return bool(context.selected_editable_objects)
+
+
 def apply_global(target, t, r, prefs):
     """Transform an Object or PoseBone on its own location/rotation channels.
 
@@ -362,6 +369,9 @@ class NDOFObjectTransformer(bpy.types.Operator):
                 apply_global(target, t, r, prefs)
                 session.global_dirty = True
             else:
+                # Nothing to move: let NDOF navigate the view
+                if not has_selection(context):
+                    return {'PASS_THROUGH'}
                 area = find_view3d(context.window, event)
                 region = window_region(area) if area else None
                 if region is None:

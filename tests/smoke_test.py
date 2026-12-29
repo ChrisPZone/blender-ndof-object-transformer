@@ -102,6 +102,18 @@ check(abs(pb.location[0] - 0.1) < 1e-6, "pose bone moved")
 check(not close(pb.rotation_quaternion, (1, 0, 0, 0)), "pose bone rotated (was a no-op before)")
 check(mod.is_editable(pb) and mod.is_editable(obj), "local data is editable")
 
+print("== VIEW: selection check")
+bpy.ops.object.select_all(action='DESELECT')
+check(not mod.has_selection(bpy.context), "object mode, active but nothing selected")
+rig.select_set(True)
+check(mod.has_selection(bpy.context), "object mode, object selected")
+bpy.ops.object.mode_set(mode='POSE')
+bpy.ops.pose.select_all(action='DESELECT')
+check(not mod.has_selection(bpy.context), "pose mode, no bone selected")
+bpy.ops.pose.select_all(action='SELECT')
+check(mod.has_selection(bpy.context), "pose mode, bone selected")
+bpy.ops.object.mode_set(mode='OBJECT')
+
 print("== autokey helper")
 mod.autokey(pb)
 check(rig.animation_data is not None and rig.animation_data.action is not None,

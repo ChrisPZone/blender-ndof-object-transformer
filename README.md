@@ -8,6 +8,8 @@ For Blender 4.5 and 5.x
 
 This video explains things: https://youtu.be/BqXvFh1Kp0w
 
+♥️ Support this project: https://ko-fi.com/chrispzone ♥️
+
 ## Installation
 
 This add-on is a Blender Extension.
@@ -62,6 +64,9 @@ Known issues and ideas that need YOU:
 
 ## Change Log
 
+-   v1.3.1 @ 2026-12-29
+    -   View mode: with nothing selected, the NDOF device navigates the view instead of being blocked (and no empty undo steps)
+    -   Tested with Blender 4.5.8, 5.2.6 and 5.4.0 alpha
 -   v1.3.0 @ 2026-11-18
     -   Converted to a Blender Extension (`blender_manifest.toml`), replacing the legacy add-on
     -   Each SpaceMouse gesture is now one undo step (Ctrl+Z works as expected)
